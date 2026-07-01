@@ -77,7 +77,23 @@ const main_stimuli = Array.from({ length: STIM_END - STIM_START + 1 }, (_, i) =>
     stim_file: `stim${n}${IMAGE_EXTENSION}`,
     correct_response: ""
   }));
+// Preload all visual stimuli
+main_stimuli.forEach(stim => {
+  const img = new Image();
+  img.src = stim.stim_file;
+});
 
+// Preload familiarization stimuli
+["stim23.png", "stim30.png"].forEach(file => {
+  const img = new Image();
+  img.src = file;
+});
+
+// Preload catch images
+["1.png", "2.png", "3.png", "5.png", "6.png", "7.png", "9.png"].forEach(file => {
+  const img = new Image();
+  img.src = file;
+});
 const catch_stimuli = [
   {
     trial_category: "catch_digit",
@@ -219,7 +235,6 @@ function addRegularityTrial(stim) {
       function markTouched() {
         slider.classList.remove("untouched");
         updateSliderFill(slider);
-        valueBox.textContent = slider.value;
         btn.disabled = false;
       }
       slider.addEventListener("pointerdown", markTouched);
